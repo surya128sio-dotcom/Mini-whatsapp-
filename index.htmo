@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini WhatsApp</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:sans-serif;background:#0b141a;color:#e9edef;margin:0}
+.header{background:#202c33;padding:15px;font-size:20px;font-weight:bold}
+.chat{padding:15px;height:70vh;overflow-y:auto}
+.msg{background:#005c4b;padding:10px 15px;border-radius:15px;margin:10px 0;width:fit-content;max-width:80%}
+.msg.me{background:#202c33;margin-left:auto}
+.input-box{display:flex;padding:10px;background:#202c33}
+input{flex:1;padding:12px;border-radius:20px;border:none;background:#2a3942;color:#fff}
+button{background:#00a884;border:none;color:#fff;padding:10px 20px;border-radius:20px;margin-left:10px}
+</style>
+</head>
+<body>
+<div class="header">Mini WhatsApp</div>
+<div class="chat" id="chat"></div>
+<div class="input-box">
+<input id="msg" placeholder="Type a message...">
+<button onclick="send()">Send</button>
+</div>
+<script>
+function send(){
+let m=document.getElementById('msg').value;
+if(!m) return;
+let d=document.createElement('div');
+d.className='msg me';
+d.innerText=m;
+document.getElementById('chat').appendChild(d);
+document.getElementById('msg').value='';
+}
+</script>
+</body>
+</html>
